@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Boy | Sell Creativity, Build Your Brand</title>
+    <meta name="description" content="Seller Boy offers premium digital services including graphic design, AI visuals, and website templates.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="gradient-text">Seller Boy</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="cartBtn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <div id="authActions" class="auth-actions">
+                    <button class="btn btn-outline" id="loginBtn">Log In</button>
+                    <button class="btn btn-primary" id="registerBtn">Sign Up</button>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="home" class="hero section">
+        <div class="glow-bg glow-1"></div>
+        <div class="glow-bg glow-2"></div>
+        
+        <div class="container hero-container text-center">
+            <h1 class="hero-title fade-up">
+                Sell <span class="gradient-text">Creativity</span>,<br /> Build Your Brand
+            </h1>
+            <p class="hero-subtitle fade-up delay-1">
+                Elevate your digital presence with premium posters, AI-generated videos, and breathtaking website templates.
+            </p>
+            <div class="hero-actions fade-up delay-2">
+                <a href="#services" class="btn btn-primary btn-lg">Explore Services</a>
+                <a href="#contact" class="btn btn-glass btn-lg">Contact Sales</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services / Products Listing Section -->
+    <section id="services" class="section bg-darker">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Our Digital <span class="gradient-text">Services</span></h2>
+                <p class="text-secondary">Explore top-tier digital assets crafted for your success.</p>
+            </div>
+            
+            <!-- Dynamic Category Filter -->
+            <div class="category-filters" id="categoryFilters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="video">AI Videos</button>
+                <button class="filter-btn" data-filter="web">Websites</button>
+            </div>
+
+            <!-- Dynamic Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be injected by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Generation & Portfolio Showcase -->
+    <section class="section showcase-section">
+        <div class="container row">
+            <div class="col showcase-content">
+                <h2>Next-Gen <span class="gradient-text">AI Visuals</span></h2>
+                <p class="text-secondary">Transform your marketing with state-of-the-art AI generated content. High resolution, dynamic, and tailor-made to capture attention.</p>
+                <ul class="feature-list">
+                    <li><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg> 4K Resolution Exports</li>
+                    <li><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg> Commercial Usage Rights</li>
+                    <li><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg> Fast Delivery within 24 Hrs</li>
+                </ul>
+                <a href="#services" class="btn btn-outline" style="margin-top: 1.5rem;">See Examples</a>
+            </div>
+            <div class="col showcase-image-grid glow-container">
+                <div class="glow-bg" style="top: 50%; left: 50%; background: var(--accent-secondary);"></div>
+                <div class="grid-img img-1"></div>
+                <div class="grid-img img-2"></div>
+                <div class="grid-img img-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section bg-darker">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>What <span class="gradient-text">Clients</span> Say</h2>
+                <p class="text-secondary">Trusted by brands worldwide.</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card glass">
+                    <p class="quote">"The AI video for our ad campaign was stunning. Phenomenal quality and fast delivery. Seller Boy is top-notch."</p>
+                    <div class="client-info">
+                        <div class="client-avatar" style="background-image: linear-gradient(to right, #f472b6, #db2777);"></div>
+                        <div>
+                            <h4>Sarah Jenkins</h4>
+                            <p class="text-secondary text-sm">Marketing Director</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass">
+                    <p class="quote">"Purchased a website template. The code was pristine and the design was wildly futuristic. Highly recommended."</p>
+                    <div class="client-info">
+                        <div class="client-avatar" style="background-image: linear-gradient(to right, #60a5fa, #2563eb);"></div>
+                        <div>
+                            <h4>Michael Reed</h4>
+                            <p class="text-secondary text-sm">Tech Startup Founder</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass">
+                    <p class="quote">"Seller Boy's poster designs have transformed our event promotions. The attention to detail is truly unmatched."</p>
+                    <div class="client-info">
+                        <div class="client-avatar" style="background-image: linear-gradient(to right, #a78bfa, #7c3aed);"></div>
+                        <div>
+                            <h4>Elena Rodriguez</h4>
+                            <p class="text-secondary text-sm">Event Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3 class="gradient-text">Seller Boy</h3>
+                <p class="text-secondary text-sm">Empowering your digital journey with elite creative assets.</p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Support</h4>
+                    <ul>
+                        <li class="text-secondary text-sm">Email: support@sellerboy.com</li>
+                        <li class="text-secondary text-sm">Phone: +1 800 123 4567</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom border-top">
+            <div class="container text-center text-secondary text-sm">
+                &copy; 2026 Seller Boy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals (Hidden by Default) -->
+
+    <!-- Cart Modal Overlay -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content cart-modal glass">
+            <button class="modal-close" onclick="closeModal('cartModal')">&times;</button>
+            <h3 style="margin-bottom: 1.5rem;">Your Cart</h3>
+            
+            <div class="cart-items" id="cartItemsContainer">
+                <!-- Cart items injected here -->
+            </div>
+            
+            <div class="cart-summary">
+                <div class="subtotal flex-between text-secondary">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="total flex-between">
+                    <span>Total</span>
+                    <span id="cartTotal" class="gradient-text">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-full mt-4" id="checkoutBtn" onclick="openCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal Overlay -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content checkout-modal glass">
+            <button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
+            <h3 style="margin-bottom: 1.5rem;">Secure Checkout</h3>
+            
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select class="form-input" id="paymentMethod" required>
+                        <option value="card">Credit / Debit Card</option>
+                        <option value="upi">UPI / Wallet</option>
+                        <option value="crypto">Crypto (Mock)</option>
+                    </select>
+                </div>
+                
+                <div id="cardDetails">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" class="form-input" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="row" style="gap: 1rem;">
+                        <div class="col form-group">
+                            <label>Expiry</label>
+                            <input type="text" class="form-input" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="col form-group">
+                            <label>CVC</label>
+                            <input type="text" class="form-input" placeholder="000" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total flex-between mt-4 mb-4">
+                    <span>Amount</span>
+                    <span id="checkoutAmount" class="gradient-text"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Pay Securely</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login/Register) -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content auth-modal glass text-center">
+            <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log In</button>
+                <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form fade-in">
+                <div class="form-group">
+                    <input type="email" class="form-input" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full mt-2">Log In</button>
+                <div class="mt-4 text-sm text-secondary" id="loginError" style="color: var(--danger);"></div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form fade-in" style="display: none;">
+                <div class="form-group">
+                    <input type="text" class="form-input" id="registerName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" id="registerEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" id="registerPassword" placeholder="Password (min 6 chars)" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full mt-2">Create Account</button>
+                <div class="mt-4 text-sm text-secondary" id="registerError" style="color: var(--danger);"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="toast" class="toast glass">
+        Action completed successfully!
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
