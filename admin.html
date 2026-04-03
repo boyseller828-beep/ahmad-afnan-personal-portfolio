@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Boy | Admin Control Panel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+    
+    <!-- Admin Login Screen -->
+    <div id="adminLoginScreen" class="admin-login-wrapper section">
+        <div class="container text-center" style="max-width: 400px; margin: auto;">
+            <div class="glass" style="padding: 3rem 2rem; border-radius: var(--border-radius-lg);">
+                <div class="glow-bg glow-1" style="width: 200px; height: 200px; top: -50px; left: -50px;"></div>
+                <h2 style="margin-bottom: 2rem;">Admin <span class="gradient-text">Login</span></h2>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <input type="text" id="adminUser" class="form-input" placeholder="Admin Username" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="adminPass" class="form-input" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full mt-2">Enter Portal</button>
+                    <div class="mt-4 text-sm text-secondary" id="adminError" style="color: var(--danger);"></div>
+                </form>
+                <div class="mt-4">
+                    <a href="index.html" class="text-sm text-secondary">Back to Main Site</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden initially) -->
+    <div id="adminDashboard" style="display: none;">
+        <nav class="navbar glass" style="position: sticky;">
+            <div class="container nav-content">
+                <div class="logo"><span class="gradient-text">SB Admin Portal</span></div>
+                <div class="nav-links">
+                    <button class="nav-btn active" data-target="dashboardTab">Dashboard</button>
+                    <button class="nav-btn" data-target="productsTab">My Offers by Gig</button>
+                    <button class="nav-btn" data-target="ordersTab">Orders</button>
+                    <button class="nav-btn" data-target="usersTab">Users</button>
+                </div>
+                <button class="btn btn-outline" id="adminLogoutBtn">Logout Admin</button>
+            </div>
+        </nav>
+
+        <div class="container admin-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboardTab" class="admin-tab active fade-in">
+                <h2 class="mb-4">Platform Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <h3 class="text-secondary text-sm">Total Revenue</h3>
+                        <div class="stat-value gradient-text" id="statRevenue">$0.00</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3 class="text-secondary text-sm">Total Orders</h3>
+                        <div class="stat-value" id="statOrders">0</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3 class="text-secondary text-sm">Total Users</h3>
+                        <div class="stat-value" id="statUsers">0</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3 class="text-secondary text-sm">Active Gigs</h3>
+                        <div class="stat-value" id="statProducts">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Tab -->
+            <section id="productsTab" class="admin-tab fade-in" style="display: none;">
+                <div class="flex-between mb-4">
+                    <h2>Manage <span class="gradient-text">My Offers by Gig</span></h2>
+                    <button class="btn btn-primary" onclick="openProductModal()">+ Add Gig</button>
+                </div>
+                <div class="table-responsive glass">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductTable">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Tab -->
+            <section id="ordersTab" class="admin-tab fade-in" style="display: none;">
+                <h2 class="mb-4">Recent <span class="gradient-text">Orders</span></h2>
+                <div class="table-responsive glass">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>User Email</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrderTable">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Tab -->
+            <section id="usersTab" class="admin-tab fade-in" style="display: none;">
+                <h2 class="mb-4">Registered <span class="gradient-text">Users</span></h2>
+                <div class="table-responsive glass">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUserTable">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Product Modal Overlay -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content glass">
+            <button class="modal-close" onclick="closeProductModal()">&times;</button>
+            <h3 id="productModalTitle" style="margin-bottom: 1.5rem;">Add New Gig Offer</h3>
+            
+            <form id="productForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" class="form-input" id="pTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select class="form-input" id="pCategory" required>
+                        <option value="design">Design</option>
+                        <option value="video">Video</option>
+                        <option value="web">Website</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" class="form-input" id="pDesc" required>
+                </div>
+                <div class="row" style="gap: 1rem;">
+                    <div class="col form-group">
+                        <label>Price ($)</label>
+                        <input type="number" step="0.01" class="form-input" id="pPrice" required>
+                    </div>
+                    <div class="col form-group">
+                        <label>Image Effect / URL</label>
+                        <input type="text" class="form-input" id="pImg" placeholder="url() or gradient" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full mt-4">Save Gig Offer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="toast" class="toast glass">
+        Action completed.
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
