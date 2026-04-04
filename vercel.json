@@ -31,12 +31,11 @@
     }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
     { "source": "/admin", "destination": "/portal-control-sb.html" },
-    { "source": "/admin.html", "destination": "/portal-control-sb.html" },
     { "source": "/selling", "destination": "/dashboard.html" },
     { "source": "/orders", "destination": "/order.html" },
     { "source": "/chat", "destination": "/messages.html" },
-    { "source": "/service", "destination": "/gig.html" }
+    { "source": "/service", "destination": "/gig.html" },
+    { "source": "/(.*)", "destination": "/$1" }
   ]
 }

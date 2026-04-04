@@ -11,12 +11,12 @@ const isFirebaseReady = () => window.sb_firebase && window.sb_firebase.auth && w
 
 // Mock Products - Initializes if empty
 const defaultProducts = [
-    { id: '1', title: 'Cyberpunk Poster Pack', desc: 'High-res poster designs inspired by neon futurism.', price: 29.99, category: 'design', img: "url('public/assets/gigs/cyberpunk_poster.png')" },
-    { id: '2', title: 'E-commerce React Template', desc: 'Clean, fast, and responsive React e-commerce template.', price: 149.00, category: 'web', img: "url('public/assets/gigs/ecommerce_template.png')" },
-    { id: '3', title: 'AI Promo Video - 30s', desc: 'Custom AI generated promotional video for your brand.', price: 99.00, category: 'video', img: "url('public/assets/gigs/ai_promo_video.png')" },
-    { id: '4', title: 'Minimalist Branding Kit', desc: 'Logos, fonts, and brand identity templates.', price: 49.00, category: 'design', img: "url('public/assets/gigs/branding_kit.png')" },
-    { id: '5', title: 'SaaS Landing Page', desc: 'High-converting HTML/CSS landing page for SaaS setups.', price: 79.50, category: 'web', img: "url('public/assets/gigs/saas_landing.png')" },
-    { id: '6', title: 'AI Avatar Bundle', desc: 'Set of 50 custom AI crafted avatars for social media.', price: 19.99, category: 'video', img: "url('public/assets/gigs/ai_avatars.png')" },
+    { id: '1', title: 'Cyberpunk Poster Pack', desc: 'High-res poster designs inspired by neon futurism.', price: 29.99, category: 'design', img: "url('assets/gigs/cyberpunk_poster.png')" },
+    { id: '2', title: 'E-commerce React Template', desc: 'Clean, fast, and responsive React e-commerce template.', price: 149.00, category: 'web', img: "url('assets/gigs/ecommerce_template.png')" },
+    { id: '3', title: 'AI Promo Video - 30s', desc: 'Custom AI generated promotional video for your brand.', price: 99.00, category: 'video', img: "url('assets/gigs/ai_promo_video.png')" },
+    { id: '4', title: 'Minimalist Branding Kit', desc: 'Logos, fonts, and brand identity templates.', price: 49.00, category: 'design', img: "url('assets/gigs/branding_kit.png')" },
+    { id: '5', title: 'SaaS Landing Page', desc: 'High-converting HTML/CSS landing page for SaaS setups.', price: 79.50, category: 'web', img: "url('assets/gigs/saas_landing.png')" },
+    { id: '6', title: 'AI Avatar Bundle', desc: 'Set of 50 custom AI crafted avatars for social media.', price: 19.99, category: 'video', img: "url('assets/gigs/ai_avatars.png')" },
 ];
 
 // Initialize products - always uses default for images if matching by ID
