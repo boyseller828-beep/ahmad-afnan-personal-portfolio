@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gig Details | Seller Boy</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .gig-container {
+            padding-top: 120px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+        .gig-gallery {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid var(--glass-border);
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+        .pricing-table {
+            position: sticky;
+            top: 100px;
+        }
+        .pricing-tabs {
+            display: flex;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            padding: 0.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--glass-border);
+        }
+        .pricing-tab {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition-normal);
+        }
+        .pricing-tab.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+        .pricing-content {
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+        .review-card {
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.02);
+        }
+        @media (max-width: 992px) {
+            .gig-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar glass">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="gradient-text">Seller Boy</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">← Back to Marketplace</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container gig-container section">
+        <!-- Main Content (Left) -->
+        <div class="gig-main">
+            <div class="gig-gallery" id="gigImg"></div>
+            
+            <h1 id="gigTitle" class="gradient-text mb-4" style="font-size: 2.5rem;">Gig Title</h1>
+            
+            <div class="seller-brief mb-4 flex-between" style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 12px;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div id="sellerAvatar" style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent-secondary);"></div>
+                    <div>
+                        <h4 id="sellerName">Seller Name</h4>
+                        <span id="sellerRatingTop" class="text-sm text-secondary">4.9 ★ (24 reviews)</span>
+                    </div>
+                </div>
+                <button class="btn btn-glass btn-sm" onclick="showToast('Messaging coming soon')">Contact Seller</button>
+            </div>
+
+            <div class="gig-section mb-6">
+                <h3 class="mb-3">About <span class="gradient-text">This Gig</span></h3>
+                <p id="gigDesc" class="text-secondary" style="line-height: 1.8; font-size: 1.1rem;"></p>
+            </div>
+
+            <hr class="border-top mb-6">
+
+            <!-- Reviews Section -->
+            <div class="gig-section">
+                <h3 class="mb-4">Recent <span class="gradient-text">Reviews</span></h3>
+                <div id="reviewsContainer">
+                    <!-- Reviews injected here -->
+                    <p class="text-secondary">No reviews for this gig yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar (Right) -->
+        <div class="gig-sidebar">
+            <div class="pricing-table">
+                <div class="pricing-tabs">
+                    <button class="pricing-tab active" onclick="switchTier('basic')">Basic</button>
+                    <button class="pricing-tab" onclick="switchTier('standard')">Standard</button>
+                    <button class="pricing-tab" onclick="switchTier('premium')">Premium</button>
+                </div>
+                
+                <div class="pricing-content glass">
+                    <div class="flex-between mb-4">
+                        <h3 id="tierTitle">Starter Pack</h3>
+                        <span id="tierPrice" class="stat-value gradient-text" style="font-size: 2rem;">$0.00</span>
+                    </div>
+                    <p id="tierDesc" class="text-secondary mb-4" style="font-size: 0.9rem;">Basic requirements included.</p>
+                    
+                    <div id="tierFeatures" class="mb-6">
+                        <!-- Features injected here -->
+                    </div>
+
+                    <div class="flex-between text-secondary text-sm mb-6">
+                        <span><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" style="vertical-align: middle; margin-right: 4px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> <span id="deliveryTime">3</span> Days Delivery</span>
+                        <span><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" style="vertical-align: middle; margin-right: 4px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> <span id="revisionsCount">2</span> Revisions</span>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="addToCartDetailed()">Continue to Checkout</button>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button class="btn btn-glass btn-full" id="wishlistBtn" onclick="toggleWishlist()">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" style="vertical-align: middle; margin-right: 8px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> 
+                        Add to Wishlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast glass">Action completed!</div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let currentGig = null;
+        let activeTier = 'basic';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const gigId = urlParams.get('id');
+
+            if (!gigId) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            await loadGigDetails(gigId);
+        });
+
+        async function loadGigDetails(id) {
+            if (isFirebaseReady()) {
+                try {
+                    const doc = await window.sb_firebase.db.collection('gigs').doc(id).get();
+                    if (doc.exists) {
+                        currentGig = { id: doc.id, ...doc.data() };
+                        renderGig();
+                    } else {
+                        showToast("Gig not found.");
+                        setTimeout(() => window.location.href = 'index.html', 2000);
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            } else {
+                // Mock from localstorage products
+                const allProducts = JSON.parse(localStorage.getItem('sb_products')) || products;
+                currentGig = allProducts.find(p => p.id === id);
+                if (currentGig) renderGig();
+            }
+        }
+
+        function renderGig() {
+            document.getElementById('gigImg').style.backgroundImage = currentGig.img || 'var(--accent-primary)';
+            document.getElementById('gigTitle').innerText = currentGig.title;
+            document.getElementById('sellerName').innerText = currentGig.sellerName || 'Verified Designer';
+            document.getElementById('gigDesc').innerText = currentGig.desc;
+            
+            document.title = `${currentGig.title} | Seller Boy`;
+            
+            switchTier('basic');
+        }
+
+        function switchTier(tier) {
+            activeTier = tier;
+            document.querySelectorAll('.pricing-tab').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.pricing-tab:nth-child(${tier === 'basic' ? 1 : (tier === 'standard' ? 2 : 3)})`).classList.add('active');
+
+            const p = currentGig.pricing ? currentGig.pricing[tier] : { price: currentGig.price };
+            document.getElementById('tierTitle').innerText = tier.toUpperCase();
+            document.getElementById('tierPrice').innerText = `$${(p.price || 0).toFixed(2)}`;
+            document.getElementById('tierDesc').innerText = p.benefit || `Complete ${tier} package for your needs.`;
+            
+            const features = p.features || ['High Resolution', 'Commercial Use', 'Fast Delivery'];
+            document.getElementById('tierFeatures').innerHTML = features.map(f => `
+                <div class="feature-item">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--accent-primary)" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>${f}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('deliveryTime').innerText = currentGig.delivery || 3;
+            document.getElementById('revisionsCount').innerText = currentGig.revisions || 2;
+        }
+
+        function addToCartDetailed() {
+            const price = currentGig.pricing ? currentGig.pricing[activeTier].price : currentGig.price;
+            const item = {
+                id: currentGig.id,
+                title: `${currentGig.title} (${activeTier.toUpperCase()})`,
+                price: price,
+                category: currentGig.category,
+                tier: activeTier
+            };
+            
+            cart.push(item);
+            saveCart();
+            updateCartUI();
+            showToast('Added to Cart!');
+        }
+
+        function toggleWishlist() {
+            showToast('Wishlist feature coming soon!');
+        }
+    </script>
+</body>
+</html>

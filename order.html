@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management | Seller Boy</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .order-container {
+            padding-top: 120px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+        }
+        .order-card {
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            margin-bottom: 2rem;
+        }
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+            margin-left: 1rem;
+            border-left: 2px dashed var(--glass-border);
+            padding-left: 2rem;
+        }
+        .timeline-step {
+            position: relative;
+        }
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -2.75rem;
+            top: 0.25rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background: var(--glass-border);
+            border: 4px solid var(--bg-dark);
+        }
+        .timeline-step.active::before {
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+        .timeline-step.completed::before {
+            background: #10b981;
+        }
+        .file-box {
+            padding: 1.5rem;
+            border: 2px dashed var(--glass-border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+        .file-box:hover {
+            border-color: var(--accent-primary);
+            background: rgba(255,255,255,0.02);
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-completed { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .status-pending { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+    </style>
+</head>
+<body>
+    <nav class="navbar glass">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="gradient-text">Seller Boy</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Marketplace</a></li>
+                <li id="sellerNav" style="display: none;"><a href="dashboard.html">Seller Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container order-container section">
+        <!-- Main Timeline (Left) -->
+        <div class="order-main">
+            <h1 class="mb-4">Order <span class="gradient-text" id="orderIdDisplay">#000000</span></h1>
+            
+            <div class="timeline mb-6">
+                <div id="stepRequirements" class="timeline-step active">
+                    <h4>Requirements Submitted</h4>
+                    <p class="text-sm text-secondary">The buyer has provided the necessary information.</p>
+                </div>
+                <div id="stepInProgress" class="timeline-step">
+                    <h4>In Progress</h4>
+                    <p class="text-sm text-secondary">The seller is busy working on your request.</p>
+                </div>
+                <div id="stepDelivery" class="timeline-step">
+                    <h4>Review Delivery</h4>
+                    <p class="text-sm text-secondary">The work has been delivered for your approval.</p>
+                </div>
+                <div id="stepCompleted" class="timeline-step">
+                    <h4>Order Completed</h4>
+                    <p class="text-sm text-secondary">The files have been accepted and the project is finished.</p>
+                </div>
+            </div>
+
+            <!-- Role-Based Action Area -->
+            <div id="actionArea" class="order-card">
+                <h3 class="mb-4">Actions Needed</h3>
+                <div id="buyerActions" style="display: none;">
+                    <p class="text-secondary mb-4">Please wait for the seller to deliver the final files.</p>
+                </div>
+                <div id="sellerActions" style="display: none;">
+                    <p class="text-secondary mb-4">Upload the final deliverables below to complete the order.</p>
+                    <label class="file-box" for="fileUpload">
+                        <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" fill="none" class="mb-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <p>Click to browse or drag & drop files here</p>
+                        <span class="text-xs text-secondary mt-2 block">(Maximum size 50MB)</span>
+                        <input type="file" id="fileUpload" style="display: none;">
+                    </label>
+                    <button class="btn btn-primary btn-full mt-4" id="deliverBtn">Deliver Work</button>
+                </div>
+            </div>
+            
+            <!-- Delivery Download Area -->
+            <div id="deliveryArea" class="order-card" style="display: none; border-color: var(--accent-primary);">
+                <h3 class="mb-4">Work <span class="gradient-text">Delivered</span></h3>
+                <div class="flex-between">
+                    <div>
+                        <h4 id="fileName">final_video_export.mp4</h4>
+                        <span class="text-sm text-secondary" id="fileSize">12.4 MB</span>
+                    </div>
+                    <button class="btn btn-glass btn-sm">Download Files</button>
+                </div>
+                <div class="flex-between mt-6" id="buyerDecision" style="display: none; gap: 1rem;">
+                    <button class="btn btn-glass btn-full" style="color: var(--danger);" onclick="requestRevision()">Request Revision</button>
+                    <button class="btn btn-primary btn-full" onclick="acceptDelivery()">Approve & Complete</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar (Right) -->
+        <div class="order-sidebar">
+            <div class="order-card">
+                <h3 class="mb-4">Order <span class="gradient-text">Summary</span></h3>
+                <div class="flex-between mb-2">
+                    <span class="text-secondary">Status</span>
+                    <span class="status-badge status-pending" id="orderStatus">In Progress</span>
+                </div>
+                <div class="flex-between mb-2">
+                    <span class="text-secondary">Expected Delivery</span>
+                    <span id="expectedDelivery">Oct 15, 2026</span>
+                </div>
+                <hr class="border-top my-4">
+                <div id="orderItems">
+                    <!-- Item info -->
+                    <h4 id="orderItemTitle">Premium Logo Design</h4>
+                    <span class="stat-value gradient-text mt-2" id="orderItemPrice">$99.00</span>
+                </div>
+                <hr class="border-top my-4">
+                <button class="btn btn-outline btn-full mb-2" onclick="openChat()">View Messages</button>
+                <button class="btn btn-glass btn-full" onclick="showToast('Support ticket opened')">Help / Support</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast glass">Action completed!</div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let currentOrder = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id');
+
+            if (!orderId) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            await loadOrder(orderId);
+        });
+
+        async function loadOrder(id) {
+            if (isFirebaseReady()) {
+                const doc = await window.sb_firebase.db.collection('orders').doc(id).get();
+                if (doc.exists) {
+                    currentOrder = { id: doc.id, ...doc.data() };
+                    renderOrder();
+                }
+            } else {
+                const orders = JSON.parse(localStorage.getItem('sb_orders')) || [];
+                currentOrder = orders.find(o => o.id === id);
+                if (currentOrder) renderOrder();
+            }
+        }
+
+        function renderOrder() {
+            document.getElementById('orderIdDisplay').innerText = `#${currentOrder.id.slice(-6)}`;
+            document.getElementById('orderStatus').innerText = currentOrder.status;
+            document.getElementById('orderItemTitle').innerText = currentOrder.items ? currentOrder.items[0].title : 'Digital Service';
+            document.getElementById('orderItemPrice').innerText = `$${(currentOrder.total || 0).toFixed(2)}`;
+            
+            const isSeller = currentUser && currentOrder.sellerId === currentUser.id;
+            const isBuyer = currentUser && currentOrder.userId === currentUser.id;
+
+            // Update Timeline
+            const steps = ['requirements', 'progress', 'delivery', 'completed'];
+            const statusMap = { 'pending': 1, 'in-progress': 1, 'delivered': 2, 'completed': 3 };
+            const currentStep = statusMap[currentOrder.status] || 0;
+
+            document.getElementById('stepRequirements').classList.add('completed');
+            if (currentStep >= 1) document.getElementById('stepInProgress').classList.add('active');
+            if (currentStep >= 2) {
+                document.getElementById('stepInProgress').classList.add('completed');
+                document.getElementById('stepDelivery').classList.add('active');
+                document.getElementById('deliveryArea').style.display = 'block';
+            }
+            if (currentStep >= 3) {
+                document.getElementById('stepDelivery').classList.add('completed');
+                document.getElementById('stepCompleted').classList.add('active');
+                document.getElementById('orderStatus').className = 'status-badge status-completed';
+            }
+
+            // Role Actions
+            if (isSeller && currentOrder.status === 'in-progress') {
+                document.getElementById('sellerActions').style.display = 'block';
+            } else if (isBuyer && currentOrder.status === 'delivered') {
+                document.getElementById('buyerDecision').style.display = 'flex';
+            } else if (isBuyer && currentOrder.status === 'in-progress') {
+                document.getElementById('buyerActions').style.display = 'block';
+            }
+        }
+
+        function openChat() {
+            window.location.href = `messages.html?to=${currentOrder.sellerId === currentUser.id ? currentOrder.userId : currentOrder.sellerId}`;
+        }
+
+        async function acceptDelivery() {
+            if (!isFirebaseReady()) return;
+            await window.sb_firebase.db.collection('orders').doc(currentOrder.id).update({ status: 'completed' });
+            showToast("Order accepted! Thank you.");
+            location.reload();
+        }
+
+        function requestRevision() {
+            showToast("Revision requested. Seller will be notified.");
+        }
+    </script>
+</body>
+</html>

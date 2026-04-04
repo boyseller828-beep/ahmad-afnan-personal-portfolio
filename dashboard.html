@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | Seller Boy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css"> <!-- Reuse some dashboard-like components -->
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            display: block;
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+        .gig-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .gig-card-manage {
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            transition: var(--transition-normal);
+        }
+        .gig-card-manage:hover {
+            border-color: var(--accent-primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar glass">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <span class="gradient-text">Seller Boy</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">← Back to Marketplace</a></li>
+            </ul>
+            <div id="authActions" class="auth-actions">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </nav>
+
+    <main class="container section" style="padding-top: 120px;">
+        <div class="dashboard-header">
+            <div>
+                <h1>Seller <span class="gradient-text">Dashboard</span></h1>
+                <p class="text-secondary">Manage your gigs, track earnings, and grow your digital brand.</p>
+            </div>
+            <div class="header-actions" style="display: flex; gap: 1rem;">
+                <button class="btn btn-outline" onclick="openModal('profileModal')">Edit Profile</button>
+                <button class="btn btn-primary" onclick="openModal('createGigModal')">Create New Gig</button>
+            </div>
+        </div>
+
+        <!-- Analytics / Stats -->
+        <div class="stats-grid">
+            <div class="stat-card glass glow-container">
+                <span class="text-secondary text-sm">Active Orders</span>
+                <span class="stat-value gradient-text" id="activeOrdersCount">0</span>
+            </div>
+            <div class="stat-card glass glow-container">
+                <span class="text-secondary text-sm">Total Earnings</span>
+                <span class="stat-value gradient-text" id="totalEarnings">$0.00</span>
+            </div>
+            <div class="stat-card glass glow-container">
+                <span class="text-secondary text-sm">Profile Views</span>
+                <span class="stat-value gradient-text">248</span>
+            </div>
+            <div class="stat-card glass glow-container">
+                <span class="text-secondary text-sm">Review Rating</span>
+                <span class="stat-value gradient-text" id="sellerRating">4.9 ★</span>
+            </div>
+        </div>
+
+        <!-- Manage Gigs Section -->
+        <div class="section-header">
+            <h2>Your <span class="gradient-text">Gigs</span></h2>
+        </div>
+        <div class="gig-grid" id="sellerGigsGrid">
+            <!-- Gigs injected here -->
+        </div>
+
+        <!-- Active Orders Section -->
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Recent <span class="gradient-text">Orders</span></h2>
+        </div>
+        <div class="glass" style="border-radius: var(--border-radius-lg); overflow: hidden;">
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Buyer</th>
+                            <th>Gig</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sellerOrdersTable">
+                        <!-- Orders injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Editor Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content glass" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+            <h3 style="margin-bottom: 2rem;">Edit <span class="gradient-text">Seller Profile</span></h3>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>Bio / Description</label>
+                    <textarea class="form-input" id="sellerBio" rows="4" placeholder="Tell buyers about your expertise..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Skills (comma separated)</label>
+                    <input type="text" class="form-input" id="sellerSkills" placeholder="React, AI Artwork, Logo Design">
+                </div>
+                <div class="form-group">
+                    <label>Portfolio URL</label>
+                    <input type="url" class="form-input" id="sellerPortfolio" placeholder="https://behance.net/yourname">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full mt-4">Save Profile Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Gig Modal -->
+    <div class="modal-overlay" id="createGigModal">
+        <div class="modal-content glass" style="max-width: 800px;">
+            <button class="modal-close" onclick="closeModal('createGigModal')">&times;</button>
+            <h3 style="margin-bottom: 2rem;">Create <span class="gradient-text">New Gig</span></h3>
+            
+            <form id="createGigForm">
+                <div class="row" style="gap: 1.5rem;">
+                    <div class="col" style="flex: 2;">
+                        <div class="form-group">
+                            <label>Gig Title</label>
+                            <input type="text" class="form-input" id="gigTitle" placeholder="I will create a stunning AI video for..." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-input" id="gigDesc" rows="6" placeholder="Describe what you offer in detail..." required></textarea>
+                        </div>
+                        <div class="row" style="gap: 1rem;">
+                            <div class="col form-group">
+                                <label>Category</label>
+                                <select class="form-input" id="gigCategory" required>
+                                    <option value="design">Graphic Design</option>
+                                    <option value="video">AI Videos</option>
+                                    <option value="web">Web Development</option>
+                                </select>
+                            </div>
+                            <div class="col form-group">
+                                <label>Tags (comma separated)</label>
+                                <input type="text" class="form-input" id="gigTags" placeholder="modern, flat, minimal">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col" style="flex: 1.5; background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                        <h4 style="margin-bottom: 1.5rem;">Pricing <span class="gradient-text">Tiers</span></h4>
+                        
+                        <div class="form-group">
+                            <label>Basic Price ($)</label>
+                            <input type="number" class="form-input" id="priceBasic" value="29" min="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Standard Price ($)</label>
+                            <input type="number" class="form-input" id="priceStandard" value="59" min="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Premium Price ($)</label>
+                            <input type="number" class="form-input" id="pricePremium" value="99" min="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery (Days)</label>
+                            <input type="number" class="form-input" id="gigDelivery" value="3" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Revisions</label>
+                            <input type="number" class="form-input" id="gigRevisions" value="2" min="0" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full mt-4">Publish Gig to Marketplace</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast glass">Action completed!</div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seller Boy | Admin Control Panel</title>
+    <title>SB | Secure Portal</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="portal.css">
 </head>
 <body class="admin-body">
     
-    <!-- Admin Login Screen -->
+    <!-- Secret Login Screen -->
     <div id="adminLoginScreen" class="admin-login-wrapper section">
         <div class="container text-center" style="max-width: 400px; margin: auto;">
             <div class="glass" style="padding: 3rem 2rem; border-radius: var(--border-radius-lg);">
                 <div class="glow-bg glow-1" style="width: 200px; height: 200px; top: -50px; left: -50px;"></div>
-                <h2 style="margin-bottom: 2rem;">Admin <span class="gradient-text">Login</span></h2>
+                <h2 style="margin-bottom: 2rem;">Secure <span class="gradient-text">Portal</span></h2>
                 <form id="adminLoginForm">
                     <div class="form-group">
-                        <input type="text" id="adminUser" class="form-input" placeholder="Admin Username" required>
+                        <input type="text" id="adminUser" class="form-input" placeholder="Credential ID" required>
                     </div>
                     <div class="form-group">
-                        <input type="password" id="adminPass" class="form-input" placeholder="Password" required>
+                        <input type="password" id="adminPass" class="form-input" placeholder="Access Key" required>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full mt-2">Enter Portal</button>
+                    <button type="submit" class="btn btn-primary btn-full mt-2">Verify Access</button>
                     <div class="mt-4 text-sm text-secondary" id="adminError" style="color: var(--danger);"></div>
                 </form>
                 <div class="mt-4">
-                    <a href="index.html" class="text-sm text-secondary">Back to Main Site</a>
+                    <a href="index.html" class="text-sm text-secondary">Return to Public Site</a>
                 </div>
             </div>
         </div>
